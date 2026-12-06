@@ -191,6 +191,13 @@
       .token-card li { margin-bottom: 7px; }
       .token-card code { font-family: var(--mono); font-size: 13px; color: var(--accent-hi); }
       .ca-box { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px dashed var(--line); border-radius: 9px; padding: 14px; color: var(--faint); margin-top: 14px; word-break: break-all; }
+      .ca-box.live { border-style: solid; border-color: var(--accent-deep); color: var(--accent-hi); font-size: 13.5px; }
+      .token-facts { margin: 16px 0 0; padding: 0; list-style: none; }
+      .token-facts li { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line-soft); margin-bottom: 0; font-size: 14px; }
+      .token-facts li:last-child { border-bottom: none; }
+      .token-facts .fk { color: var(--faint); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; flex: none; }
+      .token-facts .fv { text-align: right; font-family: var(--mono); font-size: 13px; color: var(--text); word-break: break-all; }
+      a.ticker-pill:hover { border-color: var(--accent-deep); text-decoration: none; }
 
       /* faq */
       .faq { border: 1px solid var(--line-soft); border-radius: 12px; overflow: hidden; background: var(--panel); }
@@ -261,7 +268,7 @@
           <a href="#faq">FAQ</a>
         </nav>
         <div class="nav-right">
-          <span class="ticker-pill"><span class="dot"></span>$QNTA · not launched</span>
+          <a class="ticker-pill" href="#token"><span class="dot" style="background:var(--green)"></span>$QUANTA · live</a>
           <a class="x-link" href="https://x.com/quantashields" target="_blank" rel="noopener noreferrer" aria-label="Quanta on X (@quantashields)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
@@ -449,23 +456,32 @@
       <section class="block" id="token">
         <div class="wrap">
           <p class="kicker">The token</p>
-          <h2 class="title">$QNTA pays for the migration</h2>
-          <p class="sub">Post-quantum signatures are ~50&times; larger than ECDSA, and somebody has to pay for scanning, wrapping and vault infrastructure at chain scale. That is $QNTA&rsquo;s job.</p>
+          <h2 class="title">$QUANTA pays for the migration</h2>
+          <p class="sub">Post-quantum signatures are ~50&times; larger than ECDSA, and somebody has to pay for scanning, wrapping and vault infrastructure at chain scale. That is $QUANTA&rsquo;s job.</p>
           <div class="token-grid">
             <div class="token-card">
-              <h3>What $QNTA is for</h3>
+              <h3>What $QUANTA is for</h3>
               <ul>
-                <li><strong>Scan &amp; wrap fees</strong> &mdash; exposure scans and hybrid-key wrapping are paid in $QNTA.</li>
-                <li><strong>Vault staking</strong> &mdash; shielded-vault operators stake $QNTA to run migration infrastructure.</li>
+                <li><strong>Scan &amp; wrap fees</strong> &mdash; exposure scans and hybrid-key wrapping are paid in $QUANTA.</li>
+                <li><strong>Vault staking</strong> &mdash; shielded-vault operators stake $QUANTA to run migration infrastructure.</li>
                 <li><strong>Priority migration</strong> &mdash; when Q-Day pressure spikes, stakers move first in the migration queue.</li>
                 <li><strong>Governance</strong> &mdash; parameter votes: default signature set, vault fee curve, supported chains.</li>
               </ul>
             </div>
             <div class="token-card">
-              <h3>Launch status</h3>
-              <p>$QNTA has <strong>not launched yet</strong>. There is no contract address, no presale, and no pool. Anyone selling you $QNTA today is selling you a copycat &mdash; the only real announcement will appear on this page.</p>
-              <div class="ca-box">contract address: — not deployed —</div>
-              <p style="margin-top:14px;">Network: Elysium (chain 99901), the same chain as the Quanta vault contracts.</p>
+              <h3>$QUANTA is live</h3>
+              <p>$QUANTA launched on Elysium through Montra on 6 December 2026. Always verify the contract address below before you trade &mdash; copycats use lookalike names and tickers.</p>
+              <div class="ca-box live" id="caBox">0xe43e6e9219bf04f63d505f20a86df2f604fbddaf</div>
+              <button class="btn" id="copyCaBtn" type="button" style="margin-top:12px;">Copy contract address</button>
+              <ul class="token-facts">
+                <li><span class="fk">Name</span><span class="fv">Quantashield</span></li>
+                <li><span class="fk">Symbol</span><span class="fv">QUANTA</span></li>
+                <li><span class="fk">Supply</span><span class="fv">1,000,000,000</span></li>
+                <li><span class="fk">Network</span><span class="fv">Elysium · chain 99901</span></li>
+                <li><span class="fk">Launched</span><span class="fv">6 Dec 2026 · 22:16 WIB · via Montra</span></li>
+                <li><span class="fk">First buy</span><span class="fv">0.3 HYPE</span></li>
+                <li><span class="fk">Launch tx</span><span class="fv">0x5ac9a7ba32824332a6a534fe6b0a67d36244dbfa65fff14da15c44afe5536c2a</span></li>
+              </ul>
             </div>
           </div>
         </div>
@@ -499,8 +515,8 @@
               <div class="a">No. The shielded vault is a contract gated by your hybrid keypair &mdash; Quanta never holds your keys and cannot move your funds. Migration is authorised by a signature from your existing wallet, and you can verify every step on-chain.</div>
             </details>
             <details>
-              <summary>When does $QNTA launch?</summary>
-              <div class="a">There is no date yet, and no contract address exists. When it launches, the address will be published on this page first. Until then, treat any $QNTA token, presale or pool as a copycat.</div>
+              <summary>Is $QUANTA live?</summary>
+              <div class="a">Yes. $QUANTA launched on Elysium through Montra on 6 December 2026. The contract address is published in the <a href="#token">token section</a> above &mdash; verify it before you trade, and treat any other address using the Quanta name as a copycat.</div>
             </details>
           </div>
         </div>
@@ -530,7 +546,7 @@
             @quantashields
           </a>
         </nav>
-        <p>Quanta &middot; post-quantum migration layer for Elysium (chain 99901) &middot; $QNTA is not launched &mdash; no contract address exists yet.</p>
+        <p>Quanta &middot; post-quantum migration layer for Elysium (chain 99901) &middot; $QUANTA is live &mdash; contract 0xe43e&hellip;ddaf, verify the full address in the token section.</p>
       </div>
     </footer>
 
@@ -701,6 +717,34 @@
         }
         scanBtn.addEventListener("click", runScan);
         addrInput.addEventListener("keydown", function (e) { if (e.key === "Enter") runScan(); });
+
+        /* ---------- token CA copy ---------- */
+        var copyCaBtn = document.getElementById("copyCaBtn");
+        var caBox = document.getElementById("caBox");
+        if (copyCaBtn && caBox) {
+          copyCaBtn.addEventListener("click", function () {
+            var ca = caBox.textContent.trim();
+            function done() {
+              copyCaBtn.textContent = "Copied ✓";
+              setTimeout(function () { copyCaBtn.textContent = "Copy contract address"; }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(ca).then(done, function () { fallbackCopy(); });
+            } else {
+              fallbackCopy();
+            }
+            function fallbackCopy() {
+              var ta = document.createElement("textarea");
+              ta.value = ca;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); done(); } catch (e) { /* leave label unchanged */ }
+              document.body.removeChild(ta);
+            }
+          });
+        }
       })();
     </script>
   </body>
