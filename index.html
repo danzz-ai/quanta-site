@@ -470,9 +470,7 @@
             </div>
             <div class="token-card">
               <h3>$QUANTA is live</h3>
-              <p>$QUANTA launched on Elysium through Montra on 6 December 2026. Always verify the contract address below before you trade &mdash; copycats use lookalike names and tickers.</p>
-              <div class="ca-box live" id="caBox">0xe43e6e9219bf04f63d505f20a86df2f604fbddaf</div>
-              <button class="btn" id="copyCaBtn" type="button" style="margin-top:12px;">Copy contract address</button>
+              <p>$QUANTA launched on Elysium through Montra on 6 December 2026. Beware of copycats using lookalike names and tickers.</p>
               <ul class="token-facts">
                 <li><span class="fk">Name</span><span class="fv">Quantashield</span></li>
                 <li><span class="fk">Symbol</span><span class="fv">QUANTA</span></li>
@@ -516,7 +514,7 @@
             </details>
             <details>
               <summary>Is $QUANTA live?</summary>
-              <div class="a">Yes. $QUANTA launched on Elysium through Montra on 6 December 2026. The contract address is published in the <a href="#token">token section</a> above &mdash; verify it before you trade, and treat any other address using the Quanta name as a copycat.</div>
+              <div class="a">Yes. $QUANTA launched on Elysium through Montra on 6 December 2026. Treat any other token using the Quanta name as a copycat.</div>
             </details>
           </div>
         </div>
@@ -546,7 +544,7 @@
             @quantashields
           </a>
         </nav>
-        <p>Quanta &middot; post-quantum migration layer for Elysium (chain 99901) &middot; $QUANTA is live &mdash; contract 0xe43e&hellip;ddaf, verify the full address in the token section.</p>
+        <p>Quanta &middot; post-quantum migration layer for Elysium (chain 99901) &middot; $QUANTA is live on Montra.</p>
       </div>
     </footer>
 
@@ -718,33 +716,6 @@
         scanBtn.addEventListener("click", runScan);
         addrInput.addEventListener("keydown", function (e) { if (e.key === "Enter") runScan(); });
 
-        /* ---------- token CA copy ---------- */
-        var copyCaBtn = document.getElementById("copyCaBtn");
-        var caBox = document.getElementById("caBox");
-        if (copyCaBtn && caBox) {
-          copyCaBtn.addEventListener("click", function () {
-            var ca = caBox.textContent.trim();
-            function done() {
-              copyCaBtn.textContent = "Copied ✓";
-              setTimeout(function () { copyCaBtn.textContent = "Copy contract address"; }, 2000);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(ca).then(done, function () { fallbackCopy(); });
-            } else {
-              fallbackCopy();
-            }
-            function fallbackCopy() {
-              var ta = document.createElement("textarea");
-              ta.value = ca;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              try { document.execCommand("copy"); done(); } catch (e) { /* leave label unchanged */ }
-              document.body.removeChild(ta);
-            }
-          });
-        }
       })();
     </script>
   </body>
