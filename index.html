@@ -192,6 +192,16 @@
       .token-card code { font-family: var(--mono); font-size: 13px; color: var(--accent-hi); }
       .ca-box { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px dashed var(--line); border-radius: 9px; padding: 14px; color: var(--faint); margin-top: 14px; word-break: break-all; }
       .ca-box.live { border-style: solid; border-color: var(--accent-deep); color: var(--accent-hi); font-size: 13.5px; }
+      .ca-pill {
+        font-family: var(--mono); font-size: 12px; color: var(--accent-hi);
+        border: 1px solid var(--accent-deep); border-radius: 999px; padding: 6px 12px;
+        background: rgba(139,111,255,.12);
+        display: inline-flex; align-items: center; gap: 7px; min-height: 2.25rem; cursor: pointer;
+      }
+      .ca-pill:hover { background: rgba(139,111,255,.22); }
+      .ca-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+      .copy-btn { font-family: var(--mono); font-size: 12.5px; font-weight: 600; border-radius: 8px; border: 1px solid var(--accent-deep); background: var(--accent); color: var(--accent-ink); padding: 7px 14px; cursor: pointer; min-height: 2.25rem; }
+      .copy-btn:hover { background: var(--accent-hi); }
       .token-facts { margin: 16px 0 0; padding: 0; list-style: none; }
       .token-facts li { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line-soft); margin-bottom: 0; font-size: 14px; }
       .token-facts li:last-child { border-bottom: none; }
@@ -240,6 +250,10 @@
         .steps { grid-template-columns: 1fr; }
         .addr-row { flex-direction: column; }
         .ticker-pill { display: none; }
+        .ca-pill { display: none; }
+      }
+      @media (max-width: 900px) {
+        .ca-pill { font-size: 11px; padding: 5px 9px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -268,6 +282,7 @@
           <a href="#faq">FAQ</a>
         </nav>
         <div class="nav-right">
+          <button class="ca-pill" id="caPillTop" type="button" title="Copy contract address" aria-label="Copy $QUANTA contract address">CA: 0x976e…332d ⧉</button>
           <a class="ticker-pill" href="#token"><span class="dot" style="background:var(--green)"></span>$QUANTA · live</a>
           <a class="x-link" href="https://x.com/quantashields" target="_blank" rel="noopener noreferrer" aria-label="Quanta on X (@quantashields)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -476,10 +491,16 @@
                 <li><span class="fk">Symbol</span><span class="fv">QUANTA</span></li>
                 <li><span class="fk">Supply</span><span class="fv">1,000,000,000</span></li>
                 <li><span class="fk">Network</span><span class="fv">Elysium · chain 99901</span></li>
+                <li><span class="fk">Contract</span><span class="fv">0x976ef54d0127b32b107e35b4fc4f9c22fc58332d</span></li>
                 <li><span class="fk">Launched</span><span class="fv">6 Dec 2026 · 22:16 WIB · via Montra</span></li>
                 <li><span class="fk">First buy</span><span class="fv">0.3 HYPE</span></li>
                 <li><span class="fk">Launch tx</span><span class="fv">0x5ac9a7ba32824332a6a534fe6b0a67d36244dbfa65fff14da15c44afe5536c2a</span></li>
               </ul>
+              <div class="ca-box live" id="caBox">0x976ef54d0127b32b107e35b4fc4f9c22fc58332d</div>
+              <div class="ca-actions">
+                <button class="copy-btn" id="copyCaBtn" type="button">Copy CA</button>
+                <span style="font-family:var(--mono);font-size:12px;color:var(--faint)" id="copyCaNote">Elysium · chain 99901 · verify before buying</span>
+              </div>
             </div>
           </div>
         </div>
@@ -514,7 +535,7 @@
             </details>
             <details>
               <summary>Is $QUANTA live?</summary>
-              <div class="a">Yes. $QUANTA launched on Elysium through Montra on 6 December 2026. Treat any other token using the Quanta name as a copycat.</div>
+              <div class="a">Yes. $QUANTA launched on Elysium through Montra on 6 December 2026. Contract: 0x976ef54d0127b32b107e35b4fc4f9c22fc58332d — always verify the full address before buying. Treat any other token using the Quanta name as a copycat.</div>
             </details>
           </div>
         </div>
@@ -544,7 +565,7 @@
             @quantashields
           </a>
         </nav>
-        <p>Quanta &middot; post-quantum migration layer for Elysium (chain 99901) &middot; $QUANTA is live on Montra.</p>
+        <p>Quanta &middot; post-quantum migration layer for Elysium (chain 99901) &middot; $QUANTA is live on Montra &middot; CA: 0x976ef54d0127b32b107e35b4fc4f9c22fc58332d</p>
       </div>
     </footer>
 
@@ -715,6 +736,27 @@
         }
         scanBtn.addEventListener("click", runScan);
         addrInput.addEventListener("keydown", function (e) { if (e.key === "Enter") runScan(); });
+
+        /* ---------- CA copy ---------- */
+        var CA = "0x976ef54d0127b32b107e35b4fc4f9c22fc58332d";
+        function copyCA(btn, noteEl) {
+          function done() {
+            if (btn) { var old = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = old; }, 1800); }
+            if (noteEl) { var old2 = noteEl.textContent; noteEl.textContent = "Copied to clipboard"; setTimeout(function(){ noteEl.textContent = old2; }, 1800); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CA).then(done).catch(function(){ fallbackCopy(); done(); });
+          } else { fallbackCopy(); done(); }
+          function fallbackCopy() {
+            var ta = document.createElement("textarea"); ta.value = CA; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e) {} document.body.removeChild(ta);
+          }
+        }
+        var copyCaBtn = document.getElementById("copyCaBtn");
+        var copyCaNote = document.getElementById("copyCaNote");
+        if (copyCaBtn) copyCaBtn.addEventListener("click", function(){ copyCA(copyCaBtn, copyCaNote); });
+        var caPillTop = document.getElementById("caPillTop");
+        if (caPillTop) caPillTop.addEventListener("click", function(){ copyCA(caPillTop, null); });
 
       })();
     </script>
